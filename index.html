@@ -16,8 +16,8 @@
 <link rel="preload" as="image" href="./front.webp">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgODAgODAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjRkNjlkIj4KPHBhdGggZD0iTTE3IDY1VjM0YTIzIDIzIDAgMCAxIDQ2IDB2MzFNMjIgNjVWMzRhMTggMTggMCAwIDEgMzYgMHYzMU0yOSA2NVYzNWExMSAxMSAwIDAgMSAyMiAwdjMwTTggNjVoNjRtLTUwIDVoMzYiLz4KPHBhdGggZmlsbD0iI2ZmZWJiYiIgZD0iTTQwIDMyYzEgOCAyIDExIDggMTItNiAxLTcgNC04IDEyLTEtOC0yLTExLTgtMTIgNi0xIDctNCA4LTEyWiIvPgo8cGF0aCBkPSJNOCA0M2g2bTUyIDBoNk00MCAydjZNNyAxOWw2IDNtNTQgMCA2LTMiLz4KPC9zdmc+Cg==">
 <title>万象之门 · 留光</title>
-  <script type="module" crossorigin src="./assets/index-MPcnbd2Y.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-C3GAtRpp.css">
+  <script type="module" crossorigin src="./assets/index-QcDlA-mw.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DeEq2xa3.css">
 </head>
 <body data-state="boot">
 <canvas id="world" aria-label="可以自由穿越的十二个三维艺术世界"></canvas>
@@ -30,7 +30,7 @@
     <p>留光　<i></i>　十二幕与第十三幅画</p>
     <div id="meter"><div></div></div>
     <div class="bootStatus"><small id="loading">正在打开画境</small><b id="percent">0%</b></div>
-    <div class="networkOptions"><a id="watch" href="./watch/">▷　先看一分钟</a><a id="retryBoot" href="./" hidden>重新加载</a></div>
+    <div class="networkOptions"><a id="watchPreview" href="./watch/">▷　先看一分钟</a><a id="retryBoot" href="./" hidden>重新加载</a></div>
     <noscript>互动版需要 JavaScript，也可以直接点上方影片。</noscript>
   </div>
   <div class="prologue">穿过十二扇门，收集十二种颜色。</div>
@@ -50,6 +50,14 @@
   <button id="stageEntry"><span aria-hidden="true">✧</span> 十二幕放映室</button>
 </main>
 <a id="watchIntro" href="./watch/">▷　看影片</a>
+<dialog id="shortFilm" aria-labelledby="filmHeading">
+ <div class="filmTitle"><h2 id="filmHeading">万象之门　·　一分钟</h2><button id="filmClose" aria-label="关闭影片">×</button></div>
+ <video id="filmPlayer" playsinline controls preload="none" aria-label="一分钟浏览十二个三维画境"></video>
+ <div class="filmFoot"><span id="filmPreparation" aria-live="polite">影片播放时，画境会继续加载</span>
+  <a class="openFilm" href="./watch/" target="_blank" rel="noopener">高清版 ↗</a>
+  <button hidden id="filmEnter">步入画境　⟶</button>
+ </div>
+</dialog>
 <section id="theatre" aria-label="十二幕放映室">
   <div id="orbit" aria-label="拖动环绕，滚轮缩放"></div>
   <header id="proscenium" class="filmUI">
