@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#13171b">
+<meta name="format-detection" content="telephone=no,email=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="轻触穿过十二扇门。从星夜到水墨山河，沿途收集十二种颜色，回到画架前。">
+<meta property="og:title" content="万象之门 · 留光">
+<meta property="og:type" content="website">
+<meta property="og:description" content="一扇门，一幅画。随山茶走过十二个世界。">
+<meta property="og:url" content="https://xuyuanbao666.github.io/portal-art-walk/">
+<meta property="og:image" content="https://xuyuanbao666.github.io/portal-art-walk/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="@@ICON@@">
+<title>万象之门 · 留光</title>
+<style>@@STYLE@@</style>
+</head>
+<body data-scene="0">
+<canvas id="view" aria-label="万象之门。轻触前进，滑动环顾，左侧拖动行走"></canvas>
+<div id="veil"></div>
+<header id="bar">
+ <div class="brand"><img alt="" src="@@ICON@@" width="36" height="40"><span>PORTAL<em>V</em></span></div>
+ <button id="map" class="playOnly barItem" aria-label="画境与选项"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg><span id="count">01 / 12</span></button>
+ <div class="space"></div>
+ <a id="watch" class="startOnly barItem" href="./watch/"><svg viewBox="0 0 24 24"><path d="M5 3.5v17L20 12z"/></svg>影片</a>
+ <button id="mute" class="playOnly barItem" aria-label="环境声" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9z M16 8c2 2 2 6 0 8 M19 5c4 4 4 10 0 14"/><path class="cut" d="M3 3L21 21"/></svg></button>
+ <a id="full" class="barItem action" href="./full.html">完整 3D<svg viewBox="0 0 24 24"><path d="M5 19L19 5M7 5h12v12"/></svg></a>
+</header>
+<main id="home" class="startOnly">
+ <div class="edition"><i></i>十二画境<span></span>留光</div>
+ <h1>万象之门</h1>
+ <div class="english">Walk Through Art History</div>
+ <div class="buttons">
+  <button id="enter">步入画境 <svg viewBox="0 0 40 16"><path d="M1 8h37l-9-7m9 7-9 7"/></svg></button>
+  <button id="auto"><svg viewBox="0 0 22 22"><circle rx="10" ry="10" cx="11" cy="11" r="10"/><path d="M9 7v8l6-4z" fill="currentColor"/></svg>自动漫游</button>
+ </div>
+</main>
+<div id="prompt" class="startOnly">轻触画门前进　·　拖动环顾</div>
+<div class="playOnly" id="progress" aria-hidden="true"></div>
+<section class="playOnly" id="caption"><div id="chapter"></div><h2 id="title"></h2></section>
+<nav class="playOnly" id="controls">
+ <button id="back" aria-label="上一扇门"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l-7 7 7 7"/></svg></button>
+ <button id="tour" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z" class="playIcon"/><path d="M8 5v14M16 5v14" class="stopIcon"/></svg><span>漫游</span></button>
+ <button id="next" aria-label="下一扇门"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+</nav>
+<div id="stick" hidden><b></b></div>
+<div id="hint" role="status" hidden></div>
+<div id="shade" hidden>
+ <section id="folio" role="dialog" aria-modal="true" aria-labelledby="folioTitle">
+  <div class="heading"><div><div class="micro" id="total">PORTAL</div><h2 id="folioTitle">十二画境</h2></div><button id="cancel" class="close" aria-label="关闭画册">×</button></div>
+  <div id="places"></div>
+  <p id="note">每走进一幅画，就留下一种颜色。集齐十二色后回序厅看画。</p>
+  <div id="options">
+   <button id="find">看画家</button><button id="detail">高清贴图</button><button id="reset">回序厅</button>
+   <a href="./full.html?open=theatre" id="stage">十二幕放映室 ↗</a><a href="./full.html?open=capture" id="lab">表演捕捉 ↗</a><button id="endPicture" hidden>看第十三幅画</button>
+  </div>
+  <p id="keys">轻触前进，左侧拖动行走，右侧滑动观察。<span>WASD 移动，P 漫游，E 观演，H 隐藏，G 存图。</span>完整 3D 保留自由探索、微距镜头与动捕。</p>
+  <div class="bottom"><a href="https://github.com/xuyuanbao666/portal-art-walk/blob/main/CREDITS.md" rel="noreferrer">素材与署名</a><a href="./watch/">一分钟影片 ↗</a><button id="resume">继续探索　→</button></div>
+ </section>
+</div>
+<div id="bloom" role="dialog" aria-labelledby="finished" hidden>
+ <section><div class="micro">XIII　/　CAMELLIA</div><h2 id="finished">第十三幅画</h2>
+ <canvas width="910" height="910" id="flower"></canvas>
+ <p>你沿途收集的十二种颜色，在这里重逢。</p>
+ <div class="bottom"><button id="take">保存画作</button><button id="again">回到画境　⟶</button></div></section>
+</div>
+<div id="failure" hidden><p>此浏览器暂时无法显示画境。</p><a href="./watch/">观看一分钟影片　⟶</a><button onclick="location.reload()">重新打开</button></div>
+<noscript>请开启 JavaScript，或<a href="./watch/">观看一分钟影片</a>。</noscript>
+<script>@@BOOT@@</script>
+</body></html>

@@ -2,7 +2,7 @@ import {readFile,writeFile,readdir} from 'node:fs/promises'
 import {deflateSync,inflateSync} from 'node:zlib'
 import {recover} from '../src/recover.mjs'
 const root='dist/'
-let html=await readFile(root+'index.html','utf8')
+let html=await readFile(root+'full.html','utf8')
 const images={}
 for(const name of ['gallery','gardens','capture']){
  for(const file of await readdir(root+name)){
@@ -28,7 +28,7 @@ for(const [key,entry] of Object.entries(catalog)){
  const type=compressed?'application/x-deflate':'application/octet-stream'
  images[key]='data:'+type+';base64,'+bytes.toString('base64')
 }
-html=html.replace(/<a id="watch(?:Preview|Intro)"[^>]*>[^<]*<\/a>/g,'').replace(/<noscript>.*?<\/noscript>/,'')
+html=html.replace(/<a id="(?:watchPreview|watchIntro|fastReturn)"[^>]*>[^<]*<\/a>/g,'').replace(/<noscript>.*?<\/noscript>/,'')
 const icon='data:image/svg+xml;base64,'+(await readFile(root+'iris.svg')).toString('base64')
 // Chromium may request the media-session icon again on first sound.
  // All editions should have the tiny badge already in memory.

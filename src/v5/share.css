@@ -14,8 +14,11 @@
 @media(max-height:500px){#shortFilm{width:min(95vw,118dvh)}.filmFoot,.filmTitle{min-height:0;padding:6px 12px;font-size:12px}.filmTitle h2{font-size:15px}#filmEnter{padding:6px 9px}}
 #watchIntro{display:none;position:fixed;top:5%;right:4.4%;font-size:13px;letter-spacing:.15em;text-shadow:0 1px 4px #121212;background:#17192388;border:1px solid #e2cd9557;padding:2px 13px;border-radius:3px}
 [data-state=intro] #watchIntro{display:block}
+#fastReturn{display:none;position:fixed;left:4.4%;top:max(5%,env(safe-area-inset-top));padding:9px 12px;font-size:13px;letter-spacing:.09em;color:#fff3d7;text-decoration:none;background:#10171fb0;border:1px solid #ead4b060;border-radius:3px}
+[data-state=boot] #fastReturn,[data-state=intro] #fastReturn{display:block}
 @media(max-aspect-ratio:4/5){
  #watchIntro{top:calc(5% + 54px);right:4.4%;font-size:12px}
+ [data-state=intro] #fastReturn{top:calc(5% + 54px);font-size:12px}
  #boot .bootCopy{margin-bottom:13vh}
  #boot #meter{margin-top:25px}
  .networkOptions{margin-top:12px}

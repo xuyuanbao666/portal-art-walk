@@ -1,0 +1,122 @@
+<!doctype html><meta charset="utf-8">
+<style>html,body{margin:0;background:radial-gradient(ellipse at 51% 33%,#60706d,#283c44 61%,#19242a);height:100%;overflow:hidden}canvas{display:block;width:100%;height:100%}</style>
+<canvas></canvas>
+<script type="module">
+const c=document.querySelector('canvas')
+const query=new URLSearchParams(location.search)
+const v=+query.get('gl')||2
+const real=query.has('real')
+const gl=c.getContext(v===1?'webgl':'webgl2',{alpha:!real,antialias:true,depth:true,stencil:real,preserveDrawingBuffer:!real})
+if(!gl)throw Error('Missing context')
+const ext=gl.getExtension('WEBGL_debug_renderer_info')
+const config={gl:v,renderer:gl.getParameter(ext.UNMASKED_RENDERER_WEBGL),
+ uniforms:gl.getParameter(gl.MAX_VERTEX_UNIFORM_VECTORS),textures:gl.getParameter(gl.MAX_VERTEX_TEXTURE_IMAGE_UNITS)}
+if(query.has('fallback')){
+ const get=gl.getParameter.bind(gl)
+ gl.getParameter=p=>p===gl.MAX_VERTEX_TEXTURE_IMAGE_UNITS?0:get(p)
+ Object.defineProperty(window,'DecompressionStream',{value:undefined})
+}
+const stats={redraws:0,calls:0,triangles:0}
+const draw=gl.drawElements.bind(gl)
+gl.drawElements=function(mode,n,index,at){stats.calls++;stats.triangles+=n/3;draw(mode,n,index,at)}
+const norm=v=>{const l=Math.hypot(...v);return v.map(x=>x/l)}
+const sub=(a,b)=>a.map((x,i)=>x-b[i])
+const dot=(a,b)=>a.reduce((m,x,j)=>m+x*b[j],0)
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]
+function perspective(eye,mark,fov){
+ const z=norm(sub(eye,mark)),x=norm(cross([0,1,0],z)),y=cross(z,x)
+ const near=.015,far=40,f=1/Math.tan(fov*Math.PI/360),a=f*c.height/c.width
+ const b=(near+far)/(near-far),d=2*near*far/(near-far)
+ return Float32Array.from([
+   x[0]*a,y[0]*f,z[0]*b,-z[0],x[1]*a,y[1]*f,z[1]*b,-z[1],x[2]*a,y[2]*f,z[2]*b,-z[2],
+   -dot(x,eye)*a,-dot(y,eye)*f,-dot(z,eye)*b+d,dot(z,eye)])
+}
+const layers=await import('/players/index.js?v=local-test')
+const base=new URL('/players/',location.href).href
+let waits=0,upload=0
+const originalBuffer=gl.bufferData.bind(gl)
+gl.bufferData=(...args)=>{upload++;return originalBuffer(...args)}
+const originalProgram=gl.createProgram.bind(gl)
+let programs=0
+gl.createProgram=()=>{programs++;return originalProgram()}
+const cast=layers.cast(gl,base,()=>stats.redraws++)
+async function idleTest(){
+ let unlock
+ const delay=new Promise(ok=>{unlock=ok})
+ let started
+ const when=new Promise(ok=>{started=ok})
+ const actor=layers.cast(gl,'./players',()=>stats.redraws++,async()=>{waits++;started();await delay})
+ const a=actor.request(0),b=actor.request(0)
+ assert(a===b,'request not deduplicated')
+ await when
+ assert(upload===0&&programs===0&&!actor.has(0),'GPU upload ran too early')
+ unlock();await a
+ assert(actor.has(0)&&waits===1&&upload>0&&programs===1,'idle not observed')
+ const m=actor.marker(0,0)
+ const before=actor.marker(0,.3)
+ for(let i=0;i<90;i++)actor.marker(0,-i/60)
+ const after=actor.marker(0,.3)
+ assert(JSON.stringify(before)===JSON.stringify(after),'marker changed')
+ const hold=upload,pg=programs
+ actor.dispose()
+ let release,enter
+ const gate=new Promise(ok=>{release=ok}),entered=new Promise(ok=>{enter=ok})
+ const closed=layers.cast(gl,'/players/',()=>{},async()=>{enter();await gate})
+ const job=closed.request(1)
+ await entered;closed.dispose();release();await job
+ assert(upload===hold&&programs===pg&&!closed.has(1),'dispose while idle')
+ return {waits,upload,programs,m}
+}
+const meta=await (await fetch('/meta')).json()
+function assert(x,m){if(!x)throw Error(m)}
+function reset(){
+ const w=innerWidth,h=innerHeight
+ if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,c.width,c.height)
+ gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.colorMask(true,true,true,true)
+ gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
+ stats.calls=0;stats.triangles=0
+}
+function check(){
+ if(real)return
+ const err=gl.getError()
+ if(err!==gl.NO_ERROR)throw Error('GL '+err)
+ assert(gl.getParameter(gl.DEPTH_WRITEMASK),'depthMask')
+ assert(gl.getParameter(gl.COLOR_WRITEMASK).every(Boolean),'colorMask')
+ const vp=gl.getParameter(gl.VIEWPORT)
+ assert(vp[2]===innerWidth&&vp[3]===innerHeight,'viewport')
+ assert(gl.getParameter(gl.FRAMEBUFFER_BINDING)===null,'framebuffer')
+}
+function display(room,sec,eye,mark,fov,opacity=1){
+ reset()
+ const clip=perspective(eye,mark,fov)
+ const t=performance.now()
+ cast.draw(room,sec,clip,eye,opacity)
+ const elapsed=performance.now()-t
+ check()
+ return {...stats,elapsed,marker:cast.marker(room,sec),radius:cast.radius(room,sec)}
+}
+function time(room,frame){
+ const m=meta[room]
+ return (frame-1-m.first)/30-m.start*m.count/30
+}
+window.proof={config,idleTest,tier:cast.setBudget,
+ async load(room){
+  const h=cast.has(room),start=performance.now()
+  const a=cast.request(room),b=cast.request(room)
+  if(!h)assert(a===b,'deduplication')
+  await Promise.all([a,b]);assert(cast.has(room),'missing room')
+  check();return {time:performance.now()-start,...stats}
+ },
+ draw(room,frame=0,angle=.12,distance=3.22,y=1.30,aim=.91,fov=35.,shift=0,opacity=1){
+   const t=frame?time(room,frame):0
+   const eye=[shift+distance*Math.sin(angle),y,distance*Math.cos(angle)]
+   return display(room,t,eye,[shift,aim,0],fov,opacity)
+ },
+ finish(){
+    cast.dispose();cast.dispose()
+    assert(!cast.has(0),'dispose')
+    assert(!cast.marker(0,0),'disposed marker')
+    return stats
+ }}
+</script>

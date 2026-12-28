@@ -1,6 +1,6 @@
 # 万象之门 · 留光
 
-**[进入互动版](https://xuyuanbao666.github.io/portal-art-walk/)　·　[观看一分钟影片](https://xuyuanbao666.github.io/portal-art-walk/watch/)**
+**[手机直接玩](https://xuyuanbao666.github.io/portal-art-walk/)　·　[完整 3D](https://xuyuanbao666.github.io/portal-art-walk/full.html)　·　[观看一分钟影片](https://xuyuanbao666.github.io/portal-art-walk/watch/)**
 
 ![从晨光大厅穿向星夜](public/watch/cover.jpg)
 
@@ -8,7 +8,11 @@
 
 ### 先走一圈
 
-点击「自动漫游」约两分半走完一圈。自己走可选「步入画境」，触屏左侧滑动移动，右侧拖动观察。推荐启用硬件加速，在支持 WebGL 2 的浏览器中打开。
+微信里点分享链接，轻触门前进，左侧滑动行走，右侧拖动环顾。也可以点「自动漫游」，约 75 秒走完十二幅画。左上角可查看画册、选择画境和切换高清贴图。
+
+首页内嵌十二个画境的基础投影和操作。高清贴图、实时三维门框和骨骼角色在后台分批加入。环境使用由原场景生成的六面视图和视差投影，人物使用轻量网格和精简动作数据。WebGL 不可用时仍能浏览画境，实时人物和部分光效需要 WebGL。实际速度取决于网络和设备。
+
+右上角的「完整 3D」保留当前画境和收集顺序，打开原版 Three.js 场景。这里可自由探索、近看发丝和衣料、进入放映室或使用表演捕捉。下表列出完整版的操作。
 
 首次访问会加载三维素材并编译着色器。加载过程中可点「先看一分钟」，画境会在影片播放时继续准备。准备好后直接点「步入画境」。设备性能或网络受限时，也可以单独打开[影片版](https://xuyuanbao666.github.io/portal-art-walk/watch/)。
 

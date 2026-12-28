@@ -108,6 +108,12 @@ function chapter(i:number){
 }
 const director=new Director()
 const p=new Travel(chapter),sound=new Ambience()
+const incoming=new URLSearchParams(location.search)
+const roomId=(n:string)=>/^(?:[0-9]|10|11)$/.test(n)
+const fromRoom=incoming.get('room')||''
+const route=(incoming.get('route')||'').slice(0,36).split('-').slice(0,12).filter(roomId).map(Number)
+const openPanel=incoming.get('open')
+;($('retryBoot') as HTMLAnchorElement).href=location.href
 let renderer:T.WebGLRenderer,portals:PortalRenderer
 let ready=false,active=false,hidden=false,frozen=false
 let theatre:Theatre
@@ -149,7 +155,7 @@ function lock(){
 }
 function enter(auto:boolean){
   if(!ready)return
-  active=true;document.body.dataset.state='walk';sound.start();chapter(0)
+  active=true;document.body.dataset.state='walk';sound.start();chapter(p.i)
   p.setTour(auto);pause(false)
   pop('tip',5400,auto?(touch?'轻触画面接管镜头':'P 键接管镜头　·　H 隐藏界面'):touch?'左侧滑动行走　·　右侧拖动观察':'WASD 行走　·　E 观演　·　C 近看　·　P 漫游　·　Tab 指南')
 }
@@ -209,12 +215,13 @@ function leaveStage(){
   prev=performance.now()
   p.keys.clear()
 }
-function joinStage(){
+function joinStage(unlock=true){
  if(!ready||theatre.active)return
  p.keys.clear();p.axes.set(0,0);panel.hidden=true
  document.exitPointerLock?.()
  guest.blend.clear()
- sound.start();theatre.enter(p.i,t)
+ if(unlock)sound.start()
+ theatre.enter(p.i,t)
 }
 function inputs(){
   intro.onclick=ev=>{
@@ -224,7 +231,7 @@ function inputs(){
     else enter(target.closest('#play')!==null)
   }
   $('guestToggle').onclick=()=>playGuest(!guest.using)
-  $('screening').onclick=joinStage
+  $('screening').onclick=()=>joinStage()
   $('saveView').onclick=photograph
   $('resume').onclick=()=>pause(false)
   $('help').onclick=()=>pause(true)
@@ -435,6 +442,12 @@ async function boot(){
     await waitPaint();mark('warm '+i)
   }
   warm.dispose();portals.warm();meterAt(100)
+  // Resume in the same room with the collected colours. No user media
+  // or capture data is sent across the document boundary.
+  if(roomId(fromRoom)){
+    for(const id of route)if(id!==0)album.visit(id,-24)
+    if(Number(fromRoom)!==0)p.start(Number(fromRoom),0,4.92,0,.012)
+  }
   $('loading').textContent='开启画境'
   draw();await waitPaint();draw()
   mark('ready');theatre=new Theatre(canvas,portals,leaveStage,sound,p,quality)
@@ -442,6 +455,10 @@ async function boot(){
   theatre.studio.onClear=()=>{guest.using=false;guest.source=null;guest.blend.clear();creditGuest()}
   inputs();ready=true
   document.body.dataset.state='intro'
+  if(openPanel==='capture'||openPanel==='theatre'){
+    joinStage(false)
+    if(openPanel==='capture')theatre.studio.toggle()
+  }
   if(shortFilm.open)describeFilm()
   if(new URLSearchParams(location.search).has('qa')){
     Object.assign(window,{portalQA:{

@@ -3,7 +3,7 @@ import {chromium,devices} from 'playwright-core'
 import {readFile,mkdir,writeFile} from 'node:fs/promises'
 import {resolve} from 'node:path'
 import assert from 'node:assert/strict'
-const base=process.argv[2]||'http://127.0.0.1:5227/portal-art-walk/'
+const base=new URL('full.html',process.argv[2]||'http://127.0.0.1:5227/').href
 const tag=process.argv[3]||'check'
 const dest='screenshots/'+tag
 await mkdir(dest,{recursive:true})
@@ -44,7 +44,7 @@ try{
  assert.equal(await tab.locator('body').getAttribute('data-state'),'intro',await tab.locator('#loading').innerText())
  await tab.waitForTimeout(890)
  await shot('cover')
- const site=new URL(base)
+ const site=new URL('./',base)
  records.gateParts=defaultParts.filter(has).length
  records.earlyTracking=tracking.filter(has).length
  records.secure=await tab.evaluate(()=>isSecureContext)
