@@ -1,0 +1,29 @@
+#boot{background:#10181c;color:#f9efd9;overflow:hidden;isolation:isolate;align-items:flex-start}
+#boot .bootPortrait{display:block;position:absolute;right:0;top:0;height:100%;width:77%;object-fit:cover;object-position:48% 46%;z-index:-2}
+#boot .bootFade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#10181c 0%,#10181c 23%,#10181ce4 31%,#10181c99 40%,#10181c16 62%,#1419150e),linear-gradient(0deg,#0a0e16a8,transparent 36%,transparent 77%,#110e174d)}
+.bootCopy,.prologue{margin-left:8vw}
+.bootCopy{width:min(37vw,570px)}
+.bootSign,.bootStatus{display:flex;align-items:center;gap:16px}
+.bootSign{font:15px Georgia,serif;letter-spacing:.38em;color:#efce9e}
+.bootCopy h2{font-size:clamp(40px,5.7vw,95px);letter-spacing:.18em;line-height:1.5;margin:22px 0 0}
+.bootCopy p{letter-spacing:.16em;font-family:STSong,SimSun,serif;font-size:clamp(15px,1.18vw,26px);display:flex;align-items:center;color:#eed4ac;white-space:nowrap}
+.bootCopy i{height:1px;background:currentColor;width:2.35em;opacity:.76}
+#boot #meter{margin:clamp(35px,8vh,106px) 0 15px;width:100%;height:2px;background:#e4cb9429}
+#boot #meter div{background:linear-gradient(90deg,#c89852,#ffefbb);box-shadow:0 0 12px #ffd4898c}
+.bootStatus{justify-content:space-between;color:#efdebb}
+#percent{font:15px Georgia;letter-spacing:.12em;color:#f5d096}
+#boot #loading{font-size:13px;text-align:left;letter-spacing:.08em;line-height:1.6}
+.prologue{position:absolute;bottom:7%;letter-spacing:.24em;font:13px STSong,SimSun,serif;color:#d3c8b5}
+@media(max-aspect-ratio:9/10){
+ #boot{justify-content:flex-end}
+ #boot .bootPortrait{width:100%;height:70%;top:-2%;object-position:50% 47%}
+ #boot .bootFade{background:linear-gradient(0deg,#10181c 0%,#10181c 32%,#10181c99 45%,transparent 72%)}
+ .bootCopy{width:84%;margin-bottom:14vh}
+ .bootSign{font-size:12px}.bootSign img{width:34px;height:34px}
+ .bootCopy h2{margin-top:8px;font-size:clamp(36px,10vw,73px)}
+ .bootCopy p{font-size:14px}
+ .prologue{font-size:11px;letter-spacing:.12em}
+ #boot #meter{margin:37px 0 10px}
+}
+@media(max-width:840px) and (min-aspect-ratio:1/1){.bootCopy{width:44%}.bootCopy p{font-size:12px}.prologue{font-size:12px}}
+@media(max-height:420px){.prologue{display:none}.bootSign img{width:32px;height:32px}.bootCopy h2{margin-top:4px}}

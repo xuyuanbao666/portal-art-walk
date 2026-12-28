@@ -6,7 +6,7 @@
 
 手指数据改编自 [BrainCo CoMaR RevoHuman by BrainCo](https://huggingface.co/datasets/BrainCoTech/BrainCo-CoMaR-RevoHuman)，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可。本项目选取 11 段真人手套关节记录，完成节选、滤波、零点校准、重定时、动作混合与指骨重定向。双手持物部分使用角色专用的握姿。相关数据与改编指轨保留 CC BY 4.0 许可。
 
-身体、脸部和手指数据分开采集，在作品中按动作重编。原作者、数据提供者与研究参与者均未给本项目背书。来源、许可副本、具体使用范围、原始样本编号及复建方法见 motion/face5、motion/hands5 和 motion/CREDITS.md。
+身体、脸部和手指数据分开采集，在作品中按动作重编。原作者、数据提供者与研究参与者均未给本项目背书。本仓库提供运行时使用的动作曲线。身体动作出处见 motion/CREDITS.md 和 motion/sources.json，面捕及手套素材原始出处见上方链接。
 
 ## 本机动态捕捉
 

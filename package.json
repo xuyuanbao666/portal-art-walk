@@ -1,0 +1,25 @@
+{
+  "name": "portal-art-walk",
+  "private": true,
+  "version": "5.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5226 --strictPort",
+    "check": "tsc --noEmit && node tools/assets.mjs verify",
+    "build": "npm run check && vite build && node tools/pages.mjs",
+    "preview": "vite preview --host 127.0.0.1 --port 5227 --strictPort",
+    "unpack": "node tools/assets.mjs unpack",
+    "offline": "npm run build && node tools/standalone.mjs",
+    "test": "node tools/smoke.mjs"
+  },
+  "dependencies": {
+    "meshoptimizer": "0.22.0",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.180.0",
+    "playwright-core": "1.66.1",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  }
+}

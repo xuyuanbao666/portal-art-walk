@@ -1,0 +1,13 @@
+.networkOptions{margin-top:22px;display:flex;gap:20px;font-size:13px;letter-spacing:.11em}
+.networkOptions a,#watchIntro{color:#f3dbb0;text-decoration:none;border-bottom:1px solid #dfc2946b;line-height:2.35}
+.networkOptions a:hover,#watchIntro:hover{color:white;border-color:currentColor}
+#watchIntro{display:none;position:fixed;top:5%;right:4.4%;font-size:13px;letter-spacing:.15em;text-shadow:0 1px 4px #121212;background:#17192388;border:1px solid #e2cd9557;padding:2px 13px;border-radius:3px}
+[data-state=intro] #watchIntro{display:block}
+@media(max-aspect-ratio:4/5){
+ #watchIntro{top:calc(5% + 54px);right:4.4%;font-size:12px}
+ #boot .bootCopy{margin-bottom:13vh}
+ #boot #meter{margin-top:25px}
+ .networkOptions{margin-top:12px}
+}
+@media(max-height:510px){.networkOptions{margin-top:9px}#boot .prologue{display:none}#boot #meter{margin-top:18px}}
+@media(max-height:360px){#watchIntro{top:3%;right:3%}}
