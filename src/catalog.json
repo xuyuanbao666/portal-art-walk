@@ -1,28 +1,32 @@
 {
+  "models/wardrobe.glb": {
+    "length": 6646044,
+    "sha256": "471cab639677b9a627f7e42009ba558affc523af26f6a7913bdf19e288287df0",
+    "zipped": true,
+    "format": "views",
+    "parts": [
+      {
+        "key": "wardrobe-glb-0-5f5f6e766809.bin",
+        "size": 2536505,
+        "hash": "5f5f6e7668090e6c5568f86c7f168ca548440bbca5486dd016d16af7e1e3ff20"
+      }
+    ]
+  },
   "models/filaments5.bin": {
     "length": 12435472,
     "sha256": "d86b2651efcad63dbcf4cddcc424157664dd2bec561b308734077b8a70eeab77",
-    "zipped": false,
+    "zipped": true,
+    "format": "curves",
     "parts": [
       {
-        "key": "filaments5-bin-0-59c2145c1139.bin",
+        "key": "filaments5-bin-0-e6f37f8b0315.bin",
         "size": 3145728,
-        "hash": "59c2145c113986c6edf9a7f337d1bca4a6f37b91ef22b7b12107de7c223c1e8b"
+        "hash": "e6f37f8b0315d6b74efe5cd6fa393e49389e2d9e8975a57ebc6ead740841616b"
       },
       {
-        "key": "filaments5-bin-1-f8a62c1aed37.bin",
-        "size": 3145728,
-        "hash": "f8a62c1aed37d32453ea7b25a380782f35e077cd395b206ff0ebe6428d6bba67"
-      },
-      {
-        "key": "filaments5-bin-2-83542794868b.bin",
-        "size": 3145728,
-        "hash": "83542794868bd11a769716d2d6dda88f1d19ca4c4ee4c96a7107cf6a76f5bc28"
-      },
-      {
-        "key": "filaments5-bin-3-143dcdeb309a.bin",
-        "size": 2998288,
-        "hash": "143dcdeb309a19ef4ca6d0724eb92be0d1d4d0ed5458df85fc4baea551bca9ef"
+        "key": "filaments5-bin-1-a4e078504b29.bin",
+        "size": 306400,
+        "hash": "a4e078504b29da3cf96689c3c95f31691a3acb9992c673d1c6e309a029166dcd"
       }
     ]
   },
@@ -30,16 +34,12 @@
     "length": 9268540,
     "sha256": "d64f104d8cb187ecdbe623531f2c05ea6035e02966923aef979c95e880f7878f",
     "zipped": true,
+    "format": "views",
     "parts": [
       {
-        "key": "groom-glb-0-66794c42a216.bin",
-        "size": 3145728,
-        "hash": "66794c42a216ba4604c090b4e57d20fe78174075f45e0705e4a441085b989949"
-      },
-      {
-        "key": "groom-glb-1-c89529324388.bin",
-        "size": 1672791,
-        "hash": "c895293243880263af1ddf2d9b8812d6cbb91b9a59814b8919895e437cfb2e05"
+        "key": "groom-glb-0-050a893bc261.bin",
+        "size": 3030482,
+        "hash": "050a893bc26123c5b63e99c33aaf6fef910fb21f50bcdd4c01ffb6d83fc4e6f1"
       }
     ]
   },
@@ -47,26 +47,27 @@
     "length": 16630956,
     "sha256": "309a6f933ab452c911b8de91c06a7d45ae6b44035381c59f3ec3a3a1fe63a1bd",
     "zipped": true,
+    "format": "views",
     "parts": [
       {
-        "key": "portrait-glb-0-c9774c1730d7.bin",
+        "key": "portrait-glb-0-0ecaefbcd216.bin",
         "size": 3145728,
-        "hash": "c9774c1730d7db5d1ef08d0c4411faef535b137d6fb6d08fd9a8be56559230d9"
+        "hash": "0ecaefbcd2164db70f3d4b6f7124ec9037f3ef34e7747e8be8dc58f10fe24cbc"
       },
       {
-        "key": "portrait-glb-1-8bfd8bc039bd.bin",
+        "key": "portrait-glb-1-87ae5f17d23f.bin",
         "size": 3145728,
-        "hash": "8bfd8bc039bd94b89f18153400437ed378b1c1e83a066b6d2708ece76d103339"
+        "hash": "87ae5f17d23f22ad1685383cdb2ac96fff6cf1c32d9c1636ef11cb356774a077"
       },
       {
-        "key": "portrait-glb-2-f69f7d35ea44.bin",
+        "key": "portrait-glb-2-240e19e81edf.bin",
         "size": 3145728,
-        "hash": "f69f7d35ea444ee55b59ddbd466925c9e98065c09c456a753b9a97d8a9903444"
+        "hash": "240e19e81edf34b6bbfd107bfe2a5a3bb065da626f6d97ace60ac49add91ab06"
       },
       {
-        "key": "portrait-glb-3-675a8fc46c9c.bin",
-        "size": 992191,
-        "hash": "675a8fc46c9caf2615a64adfb5877e7971d3d48055c93a6bae7a1aebfcff18dd"
+        "key": "portrait-glb-3-684049a506ae.bin",
+        "size": 432053,
+        "hash": "684049a506aeeb3523a3445f97bcd5c97613a23653350f47507ccbe613077b15"
       }
     ]
   },
@@ -74,16 +75,13 @@
     "length": 6624392,
     "sha256": "f5ba54670dc62df590128d892538159bc43f8d00e9eeb4995ce8bc16aecd32a5",
     "zipped": true,
+    "format": "views",
+    "base": "models/wardrobe.glb",
     "parts": [
       {
-        "key": "wardrobe-court-glb-0-700ffb4a12be.bin",
-        "size": 3145728,
-        "hash": "700ffb4a12be544d0df2728e59df6822d854676989f338f9b72e2250486e2e32"
-      },
-      {
-        "key": "wardrobe-court-glb-1-c18c26a32765.bin",
-        "size": 777386,
-        "hash": "c18c26a3276505f82530686ddb1134780d83eec32fe9942b0ad9cd26bfd669f6"
+        "key": "wardrobe-court-glb-0-50ae51c8713d.bin",
+        "size": 1940045,
+        "hash": "50ae51c8713d5a0e918cb268332a462a5628fe1cbc9b3fad78a72a14144e09c4"
       }
     ]
   },
@@ -91,16 +89,13 @@
     "length": 6483636,
     "sha256": "4a02ad5b0e91d5760f8e743304a9256fb7264005054ba8a4e43723091614f608",
     "zipped": true,
+    "format": "views",
+    "base": "models/wardrobe.glb",
     "parts": [
       {
-        "key": "wardrobe-ink-glb-0-366138514148.bin",
-        "size": 3145728,
-        "hash": "366138514148019b418dbfc73278819b0910132d371d7147e4da67343512fb95"
-      },
-      {
-        "key": "wardrobe-ink-glb-1-26754f6bd4ff.bin",
-        "size": 732771,
-        "hash": "26754f6bd4ffc30983bb476f91e8df6eaef49ca894b35b86d1240203e08c5edb"
+        "key": "wardrobe-ink-glb-0-1948ab468242.bin",
+        "size": 2024413,
+        "hash": "1948ab46824264860a9b4f593bb59aa70f5214a590cfd8aefa972b313c6e0469"
       }
     ]
   },
@@ -108,16 +103,13 @@
     "length": 6643524,
     "sha256": "2b231435f2f2a4f957455c3899f8554e3a14ef083d0b8e68bd094564a95875f3",
     "zipped": true,
+    "format": "views",
+    "base": "models/wardrobe.glb",
     "parts": [
       {
-        "key": "wardrobe-ion-glb-0-18c0b86a4e00.bin",
-        "size": 3145728,
-        "hash": "18c0b86a4e00fe988cbae0e0f1ea3ebb1964d2d3dce4bee0518bbabaf6476513"
-      },
-      {
-        "key": "wardrobe-ion-glb-1-b66a026252b3.bin",
-        "size": 676648,
-        "hash": "b66a026252b3d3e721b6bc418eb1444b7e6a16d7f63e34341e6e91b885b59563"
+        "key": "wardrobe-ion-glb-0-a8a616a1a9df.bin",
+        "size": 1534275,
+        "hash": "a8a616a1a9df886405d6b8a452fd506f05692d4281b6e1f7520f41d819386dd3"
       }
     ]
   },
@@ -125,33 +117,13 @@
     "length": 6083660,
     "sha256": "1ff96d432313bafe317517d1793ece4c86efd38137e7974a2ad32a390a904c24",
     "zipped": true,
+    "format": "views",
+    "base": "models/wardrobe.glb",
     "parts": [
       {
-        "key": "wardrobe-night-glb-0-4a787162c388.bin",
-        "size": 3145728,
-        "hash": "4a787162c3887730bf0ddc0e652c315b7b3e733dcd959da7ad602437789d635e"
-      },
-      {
-        "key": "wardrobe-night-glb-1-4d3fbf2aae57.bin",
-        "size": 483745,
-        "hash": "4d3fbf2aae577103188b018de904b8adb4fc2f241488e7dc95949db4564ec181"
-      }
-    ]
-  },
-  "models/wardrobe.glb": {
-    "length": 6646044,
-    "sha256": "471cab639677b9a627f7e42009ba558affc523af26f6a7913bdf19e288287df0",
-    "zipped": true,
-    "parts": [
-      {
-        "key": "wardrobe-glb-0-8a7458f125e2.bin",
-        "size": 3145728,
-        "hash": "8a7458f125e2f1b7e0b7ff4a20ffb8aa9708a0d9b33343a4bc2a4603246249b3"
-      },
-      {
-        "key": "wardrobe-glb-1-5cad723406ef.bin",
-        "size": 765955,
-        "hash": "5cad723406ef6f43c6979faa9cfa00a21756c08166a54de6b251e4d63bcfdd35"
+        "key": "wardrobe-night-glb-0-db49b42ccc2f.bin",
+        "size": 1445824,
+        "hash": "db49b42ccc2f1228dd4703f87a0f7a39bb92c6bcdf2616fc6885aef1c7d67839"
       }
     ]
   },

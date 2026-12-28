@@ -1,7 +1,8 @@
 import catalog from './catalog.json'
+import {recover} from './recover.mjs'
 
 type Part={key:string,size:number,hash:string}
-type Pack={length:number,sha256:string,zipped:boolean,parts:Part[]}
+type Pack={length:number,sha256:string,zipped:boolean,format?:string,base?:string,parts:Part[]}
 type Progress=(done:number,total:number)=>void
 const bank:Record<string,Pack>=catalog
 const total=Object.entries(bank).filter(([n])=>!n.startsWith('capture/'))
@@ -66,13 +67,20 @@ async function piece(p:Part):Promise<ArrayBuffer>{
  throw Error('Missing '+p.key)
 }
 
-export async function loadPacked(path:string){
+let reference:Promise<ArrayBuffer>|undefined
+export function loadPacked(path:string):Promise<ArrayBuffer>{
+ if(path==='models/wardrobe.glb')return reference??=decode(path)
+ return decode(path)
+}
+async function decode(path:string):Promise<ArrayBuffer>{
  const spec=bank[path]
  if(!spec)throw Error('Unlisted resource '+path)
+ const referenceBuffer=spec.base?loadPacked(spec.base):null
  const chunks=await Promise.all(spec.parts.map(p=>slot(()=>piece(p))))
  const input=new Blob(chunks)
- const output=spec.zipped?await new Response(input.stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer():
+ const bytes=spec.zipped?await new Response(input.stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer():
    chunks.length===1?chunks[0]:await input.arrayBuffer()
+ const output=recover(bytes,spec.format,referenceBuffer?await referenceBuffer:undefined)
  if(output.byteLength!==spec.length)throw Error('Incomplete resource '+path)
  return output
 }

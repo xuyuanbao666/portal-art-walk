@@ -1,5 +1,6 @@
 import {readFile,writeFile,readdir} from 'node:fs/promises'
 import {deflateSync,inflateSync} from 'node:zlib'
+import {recover} from '../src/recover.mjs'
 const root='dist/'
 let html=await readFile(root+'index.html','utf8')
 const images={}
@@ -16,14 +17,18 @@ for(const name of ['gallery','gardens','capture']){
  }
 }
 const catalog=JSON.parse(await readFile('src/catalog.json','utf8'))
+let reference
 for(const [key,entry] of Object.entries(catalog)){
  const buf=Buffer.concat(await Promise.all(entry.parts.map(p=>readFile(root+'packs/'+p.key))))
+ const outer=entry.zipped?inflateSync(buf):buf
+ const raw=recover(Uint8Array.from(outer).buffer,entry.format,entry.base?reference:undefined)
+ if(key==='models/wardrobe.glb')reference=raw
  const compressed=entry.zipped&&!key.endsWith('.prt')
- const bytes=!compressed&&entry.zipped?inflateSync(buf):buf
+ const bytes=compressed?deflateSync(new Uint8Array(raw)):Buffer.from(raw)
  const type=compressed?'application/x-deflate':'application/octet-stream'
  images[key]='data:'+type+';base64,'+bytes.toString('base64')
 }
-html=html.replace(/<a id="watch(?:Intro)?"[^>]*>[^<]*<\/a>/g,'').replace(/<noscript>.*?<\/noscript>/,'')
+html=html.replace(/<a id="watch(?:Preview|Intro)"[^>]*>[^<]*<\/a>/g,'').replace(/<noscript>.*?<\/noscript>/,'')
 const icon='data:image/svg+xml;base64,'+(await readFile(root+'iris.svg')).toString('base64')
 // Chromium may request the media-session icon again on first sound.
  // All editions should have the tiny badge already in memory.

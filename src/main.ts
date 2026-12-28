@@ -28,6 +28,31 @@ const $=(id:string)=>document.getElementById(id)!
 const canvas=$('world') as HTMLCanvasElement
 const touch=matchMedia('(pointer:coarse)').matches
 const intro=$('cover'),panel=$('panel')
+const shortFilm=$('shortFilm') as HTMLDialogElement
+const filmPlayer=$('filmPlayer') as HTMLVideoElement
+function describeFilm(){
+  $('filmPreparation').textContent=ready?'十二幅画已就绪':!$('retryBoot').hidden?'高清版可单独播放':'画境加载中　'+$('percent').textContent
+  $('filmEnter').hidden=!ready
+}
+for(const name of ['watchPreview','watchIntro'])document.getElementById(name)?.addEventListener('click',e=>{
+  if(typeof shortFilm.showModal!=='function'||(e as MouseEvent).ctrlKey||(e as MouseEvent).metaKey)return
+  e.preventDefault()
+  describeFilm()
+  shortFilm.showModal()
+  if(!filmPlayer.src)filmPlayer.src='./watch/preview.mp4'
+  if(filmPlayer.ended)filmPlayer.currentTime=0
+  void filmPlayer.play().catch(()=>{})
+})
+$('filmClose').onclick=()=>shortFilm.close()
+shortFilm.addEventListener('close',()=>filmPlayer.pause())
+$('filmEnter').onclick=()=>{
+  if(!ready)return
+  filmPlayer.pause();shortFilm.close()
+  enter(false)
+}
+filmPlayer.addEventListener('error',()=>{
+  $('filmPreparation').textContent='影片暂时无法播放，可试试高清版。'
+})
 const c=new T.PerspectiveCamera(61,innerWidth/innerHeight,.008,260)
 const roman=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII']
 const timers=new Map<string,number>()
@@ -216,7 +241,7 @@ function inputs(){
     resized=window.setTimeout(()=>{if(ready)portals.warm()},160)
   })
   window.addEventListener('keydown',e=>{
-    if(!ready)return
+    if(!ready||shortFilm.open)return
     const k=e.code
     if(theatre.active){theatre.key(e);return}
     if(k==='KeyK'&&!e.repeat){joinStage();theatre.studio.toggle();return}
@@ -316,7 +341,7 @@ function step(dt:number){
 }
 function tick(ms:number){
   requestAnimationFrame(tick)
-  if(!frozen&&!document.hidden){
+  if(!frozen&&!document.hidden&&!shortFilm.open){
     // Reserve compute time for tracking. On high-refresh monitors the
     // capture dock keeps up to 80 fps, extraction previews up to 43 fps.
     // Walking, recorded clips and regular performances remain uncapped.
@@ -357,7 +382,12 @@ async function boot(){
   const look=new T.PerspectiveCamera(100,16/9,.008,260)
   const compilation:Promise<unknown>[]=[]
   const meter=$('meter').firstElementChild as HTMLElement
-  const meterAt=(n:number)=>{meter.style.width=n+'%';$('percent').textContent=Math.round(n)+'%'}
+  const meterAt=(n:number)=>{
+    const pct=Math.round(n)+'%'
+    if($('percent').textContent===pct)return
+    meter.style.width=n+'%';$('percent').textContent=pct
+    if(shortFilm.open)describeFilm()
+  }
   meterAt(4);await waitPaint()
   $('loading').textContent='正在加载画家与十二幕动作'
   assetProgress((n,total)=>{
@@ -412,6 +442,7 @@ async function boot(){
   theatre.studio.onClear=()=>{guest.using=false;guest.source=null;guest.blend.clear();creditGuest()}
   inputs();ready=true
   document.body.dataset.state='intro'
+  if(shortFilm.open)describeFilm()
   if(new URLSearchParams(location.search).has('qa')){
     Object.assign(window,{portalQA:{
       p,c,portals,renderer,worlds,controls:doors,album,director,theatre,ready,sound,enableStrands,optics5,production,loadingProfile,guest,audio:()=>sound.capture(),
@@ -432,4 +463,5 @@ boot().catch(e=>{
  $('loading').textContent=/WebGL|DecompressionStream/i.test(String(e))?'请启用硬件加速，或先看一分钟影片。':'部分素材没有加载完成，请检查网络后重试。'
  $('percent').textContent=''
  $('retryBoot').hidden=false
+ if(shortFilm.open)describeFilm()
 })
