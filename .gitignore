@@ -1,0 +1,13 @@
+node_modules/
+dist/
+unpacked/
+cache/
+screenshots/
+*.log
+*.blend*
+*.zip
+.env*
+*.portal.json
+.DS_Store
+Thumbs.db
+万象之门.html

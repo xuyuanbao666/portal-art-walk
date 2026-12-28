@@ -1,0 +1,221 @@
+{
+  "collections": {
+    "ACCAD": {
+      "name": "Open Motion Project — Female 1",
+      "author": "ACCAD/The Ohio State University",
+      "page": "https://accad.osu.edu/research/motion-lab/mocap-system-and-data",
+      "index": "https://accad.osu.edu/sites/accad.osu.edu/files/ACCAD_mocap_Data_Female_1.pdf",
+      "download": "https://accad.osu.edu/sites/accad.osu.edu/files/Female1_bvh.zip",
+      "archiveSHA256": "84543297a24fe9900449675837b5b7758c5208d0f56b699d10a3eb362a46530a",
+      "license": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "CMU": {
+      "name": "CMU Graphics Lab Motion Capture Database",
+      "author": "Carnegie Mellon University Graphics Lab",
+      "page": "https://mocap.cs.cmu.edu/",
+      "terms": "https://mocap.cs.cmu.edu/faqs.php",
+      "bvh": "Bruce Hahne, cgspeed, 2010 MotionBuilder-friendly BVH conversion",
+      "bvhTerms": "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/READMEFIRST.txt"
+    }
+  },
+  "files": {
+    "05_02.bvh": {
+      "collection": "CMU",
+      "frames": 1124,
+      "sourceFPS": 120,
+      "bytes": 856244,
+      "sha256": "e0ed825644ba91538e1931673e24e0b7095c6caffe03cd647bf2df7de6a5e5fc",
+      "index": "https://mocap.cs.cmu.edu/search.php?subjectnumber=5",
+      "download": "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/data/005/05_02.bvh"
+    },
+    "05_03.bvh": {
+      "collection": "CMU",
+      "frames": 435,
+      "sourceFPS": 120,
+      "bytes": 334600,
+      "sha256": "e754d009338bd6a7e5c7e4f5fd30375288af45c83a584de36d3d1043af52049a",
+      "index": "https://mocap.cs.cmu.edu/search.php?subjectnumber=5",
+      "download": "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/data/005/05_03.bvh"
+    },
+    "05_12.bvh": {
+      "collection": "CMU",
+      "frames": 1355,
+      "sourceFPS": 120,
+      "bytes": 1035705,
+      "sha256": "7844dba87ed9f7b09d868af7fb1d6cfed15adbe006ab1a57062c5cc21d883ca7",
+      "index": "https://mocap.cs.cmu.edu/search.php?subjectnumber=5",
+      "download": "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/data/005/05_12.bvh"
+    },
+    "05_14.bvh": {
+      "collection": "CMU",
+      "frames": 643,
+      "sourceFPS": 120,
+      "bytes": 493509,
+      "sha256": "5511ea1303723125e38e7019aaa2db8bbe83e8294bc95e539694e9d7cf2bb9e2",
+      "index": "https://mocap.cs.cmu.edu/search.php?subjectnumber=5",
+      "download": "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/data/005/05_14.bvh"
+    },
+    "137_22.bvh": {
+      "collection": "CMU",
+      "frames": 1643,
+      "sourceFPS": 120,
+      "bytes": 1243266,
+      "sha256": "ba1ae8112edf46c4ae10c9e98e733822e9fcdac98fb96c58753143f706616557",
+      "index": "https://mocap.cs.cmu.edu/search.php?subjectnumber=137",
+      "download": "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/data/137/137_22.bvh"
+    },
+    "137_23.bvh": {
+      "collection": "CMU",
+      "frames": 4549,
+      "sourceFPS": 120,
+      "bytes": 3444528,
+      "sha256": "21b9dc94c2bf36fcbecf8a6af80aa6176e55b32e24d0609d280c11952ea61275",
+      "index": "https://mocap.cs.cmu.edu/search.php?subjectnumber=137",
+      "download": "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/data/137/137_23.bvh"
+    },
+    "137_24.bvh": {
+      "collection": "CMU",
+      "frames": 1194,
+      "sourceFPS": 120,
+      "bytes": 905950,
+      "sha256": "e3aef112bdd635b478904bd8146d7e3c24a0e83a5d20bad26806d13795c88d6f",
+      "index": "https://mocap.cs.cmu.edu/search.php?subjectnumber=137",
+      "download": "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/data/137/137_24.bvh"
+    },
+    "13_27.bvh": {
+      "collection": "CMU",
+      "frames": 4170,
+      "sourceFPS": 120,
+      "bytes": 3154179,
+      "sha256": "a39a336da6aedd372ea4f129f02a634a775853a92786510fad5a2a64356ad3ed",
+      "index": "https://mocap.cs.cmu.edu/search.php?subjectnumber=13",
+      "download": "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/data/013/13_27.bvh"
+    },
+    "143_25.bvh": {
+      "collection": "CMU",
+      "frames": 659,
+      "sourceFPS": 120,
+      "bytes": 498197,
+      "sha256": "4e2e283ff5fc9029ed11d8d7e7047688a92337500e2fdb129f850be7f4bcf736",
+      "index": "https://mocap.cs.cmu.edu/search.php?subjectnumber=143",
+      "download": "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/data/143/143_25.bvh"
+    },
+    "15_06.bvh": {
+      "collection": "CMU",
+      "frames": 3605,
+      "sourceFPS": 120,
+      "bytes": 2718191,
+      "sha256": "171b1c9dabe0d044f1da669f1e00c7aeac17493b4a3eda1f89ebc1bf8b4f07cc",
+      "index": "https://mocap.cs.cmu.edu/search.php?subjectnumber=15",
+      "download": "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/data/015/15_06.bvh"
+    },
+    "15_11.bvh": {
+      "collection": "CMU",
+      "frames": 9395,
+      "sourceFPS": 120,
+      "bytes": 7087539,
+      "sha256": "267e7fa0fc629178f68680c74cb13fc82d49933746ad359b54a0222803a57942",
+      "index": "https://mocap.cs.cmu.edu/search.php?subjectnumber=15",
+      "download": "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/data/015/15_11.bvh"
+    },
+    "49_12.bvh": {
+      "collection": "CMU",
+      "frames": 1132,
+      "sourceFPS": 120,
+      "bytes": 862038,
+      "sha256": "73c3e2da3feea5a94b436051086ea4ef91befeec5feb5398183b51034452a350",
+      "index": "https://mocap.cs.cmu.edu/search.php?subjectnumber=49",
+      "download": "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/data/049/49_12.bvh"
+    },
+    "49_22.bvh": {
+      "collection": "CMU",
+      "frames": 1289,
+      "sourceFPS": 120,
+      "bytes": 987070,
+      "sha256": "398ba5e0afc144653831dd37e9055e3284ba17aef22ed6147d6c703ec0b33c08",
+      "index": "https://mocap.cs.cmu.edu/search.php?subjectnumber=49",
+      "download": "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/data/049/49_22.bvh"
+    },
+    "79_43.bvh": {
+      "collection": "CMU",
+      "frames": 988,
+      "sourceFPS": 60,
+      "bytes": 740215,
+      "sha256": "e0fa1144d65523a2262520622cef8587691dfa73073b9fb275e6d266962205d7",
+      "index": "https://mocap.cs.cmu.edu/search.php?subjectnumber=79",
+      "download": "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/data/079/79_43.bvh"
+    },
+    "80_69.bvh": {
+      "collection": "CMU",
+      "frames": 4282,
+      "sourceFPS": 60,
+      "bytes": 3261302,
+      "sha256": "2cafd88eedd0938db57fece46533ec40d89af483e78468ba9882e7098ba43f63",
+      "index": "https://mocap.cs.cmu.edu/search.php?subjectnumber=80",
+      "download": "https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/data/080/80_69.bvh"
+    },
+    "Female1_A04_Look.bvh": {
+      "collection": "ACCAD",
+      "frames": 639,
+      "sourceFPS": 30,
+      "bytes": 366715,
+      "sha256": "615c8f53eebd89f12b3ca30fcbb0c5c472679383f92a58405f7b1ad1fb7f5bbf"
+    },
+    "Female1_A06_LiftBox.bvh": {
+      "collection": "ACCAD",
+      "frames": 252,
+      "sourceFPS": 30,
+      "bytes": 147051,
+      "sha256": "ef02cc12a50dd445d1ffd55661bb28f4fa7d00f0c542d11e0efe2d9fac1fea05"
+    },
+    "Female1_B03_Walk1.bvh": {
+      "collection": "ACCAD",
+      "frames": 230,
+      "sourceFPS": 30,
+      "bytes": 133632,
+      "sha256": "10acc687217a734ed2cb06e4f8d8e842a86a0f5f6946c03db7a93f07eba5edd3"
+    },
+    "Female1_B15_WalkTurnAround180.bvh": {
+      "collection": "ACCAD",
+      "frames": 319,
+      "sourceFPS": 30,
+      "bytes": 184609,
+      "sha256": "850f4a24e5aae2c8d6a22f4d03319c00a968858e63b53651ee3cd3209417e8d0"
+    },
+    "Female1_D1_Urban.bvh": {
+      "collection": "ACCAD",
+      "frames": 462,
+      "sourceFPS": 30,
+      "bytes": 266514,
+      "sha256": "bf948f0550734de70f7e5ae251c42600e3a267060a7b78cc84e35c7327742807"
+    },
+    "Female1_D2_Wait.bvh": {
+      "collection": "ACCAD",
+      "frames": 1157,
+      "sourceFPS": 30,
+      "bytes": 667688,
+      "sha256": "8084ba7e67dd1e5c7188ab3ec6b1bc9935818aefb65fff6bf44587a20acf23bc"
+    },
+    "Female1_D3_ConversationGestures.bvh": {
+      "collection": "ACCAD",
+      "frames": 1522,
+      "sourceFPS": 30,
+      "bytes": 873739,
+      "sha256": "e04a5dfb68f58ef0d47bbbe062c7e021965b53d7d84c32fd43e7f0251256df66"
+    },
+    "Female1_D4_RandomStuff.bvh": {
+      "collection": "ACCAD",
+      "frames": 603,
+      "sourceFPS": 30,
+      "bytes": 347474,
+      "sha256": "7d46f3c3271358c5a0f28d1af7e2edf44b99a67876875b1ae40e0108548e490a"
+    },
+    "Female1_D5_RandomStuff2.bvh": {
+      "collection": "ACCAD",
+      "frames": 500,
+      "sourceFPS": 30,
+      "bytes": 288921,
+      "sha256": "4fef80dd913810aebe5d1b40cd20fe346515b99848c09fb89604bbf7632c1840"
+    }
+  }
+}
