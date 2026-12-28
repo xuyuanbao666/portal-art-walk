@@ -1,0 +1,289 @@
+{
+  "models/filaments5.bin": {
+    "length": 12435472,
+    "sha256": "d86b2651efcad63dbcf4cddcc424157664dd2bec561b308734077b8a70eeab77",
+    "zipped": false,
+    "parts": [
+      {
+        "key": "filaments5-bin-0-59c2145c1139.bin",
+        "size": 3145728,
+        "hash": "59c2145c113986c6edf9a7f337d1bca4a6f37b91ef22b7b12107de7c223c1e8b"
+      },
+      {
+        "key": "filaments5-bin-1-f8a62c1aed37.bin",
+        "size": 3145728,
+        "hash": "f8a62c1aed37d32453ea7b25a380782f35e077cd395b206ff0ebe6428d6bba67"
+      },
+      {
+        "key": "filaments5-bin-2-83542794868b.bin",
+        "size": 3145728,
+        "hash": "83542794868bd11a769716d2d6dda88f1d19ca4c4ee4c96a7107cf6a76f5bc28"
+      },
+      {
+        "key": "filaments5-bin-3-143dcdeb309a.bin",
+        "size": 2998288,
+        "hash": "143dcdeb309a19ef4ca6d0724eb92be0d1d4d0ed5458df85fc4baea551bca9ef"
+      }
+    ]
+  },
+  "models/groom.glb": {
+    "length": 9268540,
+    "sha256": "d64f104d8cb187ecdbe623531f2c05ea6035e02966923aef979c95e880f7878f",
+    "zipped": true,
+    "parts": [
+      {
+        "key": "groom-glb-0-66794c42a216.bin",
+        "size": 3145728,
+        "hash": "66794c42a216ba4604c090b4e57d20fe78174075f45e0705e4a441085b989949"
+      },
+      {
+        "key": "groom-glb-1-c89529324388.bin",
+        "size": 1672791,
+        "hash": "c895293243880263af1ddf2d9b8812d6cbb91b9a59814b8919895e437cfb2e05"
+      }
+    ]
+  },
+  "models/portrait.glb": {
+    "length": 16630956,
+    "sha256": "309a6f933ab452c911b8de91c06a7d45ae6b44035381c59f3ec3a3a1fe63a1bd",
+    "zipped": true,
+    "parts": [
+      {
+        "key": "portrait-glb-0-c9774c1730d7.bin",
+        "size": 3145728,
+        "hash": "c9774c1730d7db5d1ef08d0c4411faef535b137d6fb6d08fd9a8be56559230d9"
+      },
+      {
+        "key": "portrait-glb-1-8bfd8bc039bd.bin",
+        "size": 3145728,
+        "hash": "8bfd8bc039bd94b89f18153400437ed378b1c1e83a066b6d2708ece76d103339"
+      },
+      {
+        "key": "portrait-glb-2-f69f7d35ea44.bin",
+        "size": 3145728,
+        "hash": "f69f7d35ea444ee55b59ddbd466925c9e98065c09c456a753b9a97d8a9903444"
+      },
+      {
+        "key": "portrait-glb-3-675a8fc46c9c.bin",
+        "size": 992191,
+        "hash": "675a8fc46c9caf2615a64adfb5877e7971d3d48055c93a6bae7a1aebfcff18dd"
+      }
+    ]
+  },
+  "models/wardrobe-court.glb": {
+    "length": 6624392,
+    "sha256": "f5ba54670dc62df590128d892538159bc43f8d00e9eeb4995ce8bc16aecd32a5",
+    "zipped": true,
+    "parts": [
+      {
+        "key": "wardrobe-court-glb-0-700ffb4a12be.bin",
+        "size": 3145728,
+        "hash": "700ffb4a12be544d0df2728e59df6822d854676989f338f9b72e2250486e2e32"
+      },
+      {
+        "key": "wardrobe-court-glb-1-c18c26a32765.bin",
+        "size": 777386,
+        "hash": "c18c26a3276505f82530686ddb1134780d83eec32fe9942b0ad9cd26bfd669f6"
+      }
+    ]
+  },
+  "models/wardrobe-ink.glb": {
+    "length": 6483636,
+    "sha256": "4a02ad5b0e91d5760f8e743304a9256fb7264005054ba8a4e43723091614f608",
+    "zipped": true,
+    "parts": [
+      {
+        "key": "wardrobe-ink-glb-0-366138514148.bin",
+        "size": 3145728,
+        "hash": "366138514148019b418dbfc73278819b0910132d371d7147e4da67343512fb95"
+      },
+      {
+        "key": "wardrobe-ink-glb-1-26754f6bd4ff.bin",
+        "size": 732771,
+        "hash": "26754f6bd4ffc30983bb476f91e8df6eaef49ca894b35b86d1240203e08c5edb"
+      }
+    ]
+  },
+  "models/wardrobe-ion.glb": {
+    "length": 6643524,
+    "sha256": "2b231435f2f2a4f957455c3899f8554e3a14ef083d0b8e68bd094564a95875f3",
+    "zipped": true,
+    "parts": [
+      {
+        "key": "wardrobe-ion-glb-0-18c0b86a4e00.bin",
+        "size": 3145728,
+        "hash": "18c0b86a4e00fe988cbae0e0f1ea3ebb1964d2d3dce4bee0518bbabaf6476513"
+      },
+      {
+        "key": "wardrobe-ion-glb-1-b66a026252b3.bin",
+        "size": 676648,
+        "hash": "b66a026252b3d3e721b6bc418eb1444b7e6a16d7f63e34341e6e91b885b59563"
+      }
+    ]
+  },
+  "models/wardrobe-night.glb": {
+    "length": 6083660,
+    "sha256": "1ff96d432313bafe317517d1793ece4c86efd38137e7974a2ad32a390a904c24",
+    "zipped": true,
+    "parts": [
+      {
+        "key": "wardrobe-night-glb-0-4a787162c388.bin",
+        "size": 3145728,
+        "hash": "4a787162c3887730bf0ddc0e652c315b7b3e733dcd959da7ad602437789d635e"
+      },
+      {
+        "key": "wardrobe-night-glb-1-4d3fbf2aae57.bin",
+        "size": 483745,
+        "hash": "4d3fbf2aae577103188b018de904b8adb4fc2f241488e7dc95949db4564ec181"
+      }
+    ]
+  },
+  "models/wardrobe.glb": {
+    "length": 6646044,
+    "sha256": "471cab639677b9a627f7e42009ba558affc523af26f6a7913bdf19e288287df0",
+    "zipped": true,
+    "parts": [
+      {
+        "key": "wardrobe-glb-0-8a7458f125e2.bin",
+        "size": 3145728,
+        "hash": "8a7458f125e2f1b7e0b7ff4a20ffb8aa9708a0d9b33343a4bc2a4603246249b3"
+      },
+      {
+        "key": "wardrobe-glb-1-5cad723406ef.bin",
+        "size": 765955,
+        "hash": "5cad723406ef6f43c6979faa9cfa00a21756c08166a54de6b251e4d63bcfdd35"
+      }
+    ]
+  },
+  "motion/camellia.prt": {
+    "length": 665008,
+    "sha256": "96f41e445ac5d9daa9597e552af254a0246b3266687f4fca9a3fe13638ec56db",
+    "zipped": true,
+    "parts": [
+      {
+        "key": "camellia-prt-0-86c2b2f1dc3c.bin",
+        "size": 574367,
+        "hash": "86c2b2f1dc3cad972239b1fa77940ce945ae46e23eea259ca776b21f0faaf94e"
+      }
+    ]
+  },
+  "motion/face5.bin": {
+    "length": 528450,
+    "sha256": "aeda164506aded08c2f21d72ca2a5592ad3298ea8f81df562d56e07d37d2b354",
+    "zipped": true,
+    "parts": [
+      {
+        "key": "face5-bin-0-259a7735fa9d.bin",
+        "size": 405012,
+        "hash": "259a7735fa9d9fc0a9a3ccc0725c5c0f213294b06257fdb097978d73babf213e"
+      }
+    ]
+  },
+  "motion/hands5.bin": {
+    "length": 308800,
+    "sha256": "4d795f27040798e3bf7866e514e0c32ec8296dde982de00bb9127472f2c0f19d",
+    "zipped": true,
+    "parts": [
+      {
+        "key": "hands5-bin-0-c489411f3380.bin",
+        "size": 260474,
+        "hash": "c489411f33803a148ed4253fb69cf994244937fd1949c2386b74390da3565376"
+      }
+    ]
+  },
+  "motion/weave5.bin": {
+    "length": 9619519,
+    "sha256": "6570fceb9d951e711167d7b79923120650dd431702fbc00e5fa8bcae430d1713",
+    "zipped": false,
+    "parts": [
+      {
+        "key": "weave5-bin-0-3d92000c5645.bin",
+        "size": 3145728,
+        "hash": "3d92000c5645167b1e20a659764c6bbdf6065c22a3d4a50a6798b3a0c51c3eef"
+      },
+      {
+        "key": "weave5-bin-1-3b99696b9880.bin",
+        "size": 3145728,
+        "hash": "3b99696b9880bfe1b3e9cf4bdbd0b5b5a2c3cea8e89e3880e2b40e1121c45ceb"
+      },
+      {
+        "key": "weave5-bin-2-5fbd6df4cfe5.bin",
+        "size": 3145728,
+        "hash": "5fbd6df4cfe56da93987f3272cd61bdd1982ccf05a277e01dd6bd9b500641d50"
+      },
+      {
+        "key": "weave5-bin-3-982adca92a18.bin",
+        "size": 182335,
+        "hash": "982adca92a1818d9aa0a1836bfdefbbd1b5c2e8e211c3c784bebef5d4513af42"
+      }
+    ]
+  },
+  "capture/face_landmarker.task": {
+    "length": 3758596,
+    "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",
+    "zipped": true,
+    "parts": [
+      {
+        "key": "face_landmarker-task-0-4b1c369d0164.bin",
+        "size": 3145728,
+        "hash": "4b1c369d0164ec951b236a131894829464e9a2425a3796bb1f1af46894245fd3"
+      },
+      {
+        "key": "face_landmarker-task-1-cf13e94a7177.bin",
+        "size": 188343,
+        "hash": "cf13e94a7177cedacdc2fe981a001473bef129b50994a18b3544daf9b1eb49c1"
+      }
+    ]
+  },
+  "capture/hand_landmarker.task": {
+    "length": 7819105,
+    "sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+    "zipped": true,
+    "parts": [
+      {
+        "key": "hand_landmarker-task-0-64e5a581230e.bin",
+        "size": 3145728,
+        "hash": "64e5a581230ed8affa35c44b5d8b3adb4c8229435de2c458373739561349aad8"
+      },
+      {
+        "key": "hand_landmarker-task-1-e2065f3bba80.bin",
+        "size": 2650405,
+        "hash": "e2065f3bba8076fc1e22f7b73accb3e75c4ebc0c70b8d7156992c7bf609bd6a4"
+      }
+    ]
+  },
+  "capture/vision_wasm_internal.wasm": {
+    "length": 11453626,
+    "sha256": "cb3ec20026a9aecc2a81a93c25630ceb5389297ddb7a5f0bd61dd09cde606b9b",
+    "zipped": true,
+    "parts": [
+      {
+        "key": "vision_wasm_internal-wasm-0-a2fd91acd2b2.bin",
+        "size": 3145728,
+        "hash": "a2fd91acd2b2fb42ff94cfdff1f2461eb2183e137b9f8f13afbb1b687ae36ce4"
+      },
+      {
+        "key": "vision_wasm_internal-wasm-1-93713fca7da5.bin",
+        "size": 219707,
+        "hash": "93713fca7da5f895c063923fc6518e8b37b1d6046dcb19effd8287d1c926fecd"
+      }
+    ]
+  },
+  "capture/vision_wasm_nosimd_internal.wasm": {
+    "length": 10647962,
+    "sha256": "924274fcd5ac8985f6570a8573e7971b7bd2d580ba1b8f3beb0ba8f95db6347c",
+    "zipped": true,
+    "parts": [
+      {
+        "key": "vision_wasm_nosimd_internal-wasm-0-226f7154e590.bin",
+        "size": 3145728,
+        "hash": "226f7154e590e2bfd8b167fe36a9a5eb94d30f512421be33d7461e923340160f"
+      },
+      {
+        "key": "vision_wasm_nosimd_internal-wasm-1-fd5035087527.bin",
+        "size": 107486,
+        "hash": "fd5035087527b74f3b085bd5a64c73f95da15175d91e33d11d1d3d29a25d96ec"
+      }
+    ]
+  }
+}
