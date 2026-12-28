@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#15191b">
+<meta name="description" content="跟随画家山茶，穿过十二扇门。从星夜到水墨山河，收集十二种颜色，回到画架前。浏览器直接体验。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="万象之门 · 留光">
+<meta property="og:description" content="穿过十二扇门，收集十二种颜色，完成属于你的第十三幅画。">
+<meta property="og:url" content="https://xuyuanbao666.github.io/portal-art-walk/">
+<meta property="og:image" content="https://xuyuanbao666.github.io/portal-art-walk/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="./front.webp">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgODAgODAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjRkNjlkIj4KPHBhdGggZD0iTTE3IDY1VjM0YTIzIDIzIDAgMCAxIDQ2IDB2MzFNMjIgNjVWMzRhMTggMTggMCAwIDEgMzYgMHYzMU0yOSA2NVYzNWExMSAxMSAwIDAgMSAyMiAwdjMwTTggNjVoNjRtLTUwIDVoMzYiLz4KPHBhdGggZmlsbD0iI2ZmZWJiYiIgZD0iTTQwIDMyYzEgOCAyIDExIDggMTItNiAxLTcgNC04IDEyLTEtOC0yLTExLTgtMTIgNi0xIDctNCA4LTEyWiIvPgo8cGF0aCBkPSJNOCA0M2g2bTUyIDBoNk00MCAydjZNNyAxOWw2IDNtNTQgMCA2LTMiLz4KPC9zdmc+Cg==">
+<title>万象之门 · 留光</title>
+  <script type="module" crossorigin src="./assets/index-MPcnbd2Y.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C3GAtRpp.css">
+</head>
+<body data-state="boot">
+<canvas id="world" aria-label="可以自由穿越的十二个三维艺术世界"></canvas>
+<div id="boot">
+  <img class="bootPortrait" src="./front.webp" alt="">
+  <div class="bootFade"></div>
+  <div class="bootCopy">
+    <div class="bootSign"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgODAgODAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjRkNjlkIj4KPHBhdGggZD0iTTE3IDY1VjM0YTIzIDIzIDAgMCAxIDQ2IDB2MzFNMjIgNjVWMzRhMTggMTggMCAwIDEgMzYgMHYzMU0yOSA2NVYzNWExMSAxMSAwIDAgMSAyMiAwdjMwTTggNjVoNjRtLTUwIDVoMzYiLz4KPHBhdGggZmlsbD0iI2ZmZWJiYiIgZD0iTTQwIDMyYzEgOCAyIDExIDggMTItNiAxLTcgNC04IDEyLTEtOC0yLTExLTgtMTIgNi0xIDctNCA4LTEyWiIvPgo8cGF0aCBkPSJNOCA0M2g2bTUyIDBoNk00MCAydjZNNyAxOWw2IDNtNTQgMCA2LTMiLz4KPC9zdmc+Cg==" alt="" width="48" height="48"> PORTAL　/　V</div>
+    <h2>万象之门</h2>
+    <p>留光　<i></i>　十二幕与第十三幅画</p>
+    <div id="meter"><div></div></div>
+    <div class="bootStatus"><small id="loading">正在打开画境</small><b id="percent">0%</b></div>
+    <div class="networkOptions"><a id="watch" href="./watch/">▷　先看一分钟</a><a id="retryBoot" href="./" hidden>重新加载</a></div>
+    <noscript>互动版需要 JavaScript，也可以直接点上方影片。</noscript>
+  </div>
+  <div class="prologue">穿过十二扇门，收集十二种颜色。</div>
+</div>
+<main id="cover">
+  <div class="caption">
+    <div class="eyebrow"><i></i> PORTAL <i></i></div>
+    <h1>万象之门</h1>
+    <p>Walk Through Art History</p>
+    <div id="subtitle">留光　<span>十二幕与第十三幅画</span></div>
+    <div class="actions">
+      <button id="enter">步入画境 <span>⟶</span></button>
+      <button id="play"><svg width="13" height="14" viewBox="0 0 13 14"><path d="M2 1.5 11.5 7 2 12.5Z" fill="none" stroke="currentColor"/></svg>自动漫游</button>
+    </div>
+  </div>
+  <button id="captureEntry">表演捕捉　<span>K</span></button>
+  <button id="stageEntry"><span aria-hidden="true">✧</span> 十二幕放映室</button>
+</main>
+<a id="watchIntro" href="./watch/">▷　看影片</a>
+<section id="theatre" aria-label="十二幕放映室">
+  <div id="orbit" aria-label="拖动环绕，滚轮缩放"></div>
+  <header id="proscenium" class="filmUI">
+    <button id="backLive">‹　返回</button>
+    <span>PORTAL　/　十二幕放映室</span>
+    <select id="detailLens" aria-label="细节镜头 B" title="轮换细节镜头 B"><option value="0">细节镜头</option><option value="1">眼神</option><option value="2">发际线</option><option value="3">发簪</option><option value="4">左手</option><option value="5">右手</option><option value="6">裙摆</option><option value="7">双手</option></select>
+    <button id="captureLab" aria-pressed="false" title="用摄像头或本地视频驱动表情与手指 K">捕捉</button>
+    <button id="sequence" aria-pressed="false" title="从本幕开始连续播放并自动运镜 L">连播</button>
+    <select id="theatreQuality" aria-label="画质"><option value="0">低画质</option><option value="1">中画质</option><option value="2">高画质</option><option value="3">极致画质</option></select>
+  </header>
+  <aside id="studio5" class="filmUI" hidden>
+    <div class="labHead"><h2>表演捕捉</h2><button id="labFold" aria-expanded="true" title="只收起面板，保留追踪">收起</button><button id="labClose" aria-label="关闭并停止捕捉" title="关闭并停止捕捉">×</button></div>
+    <p class="labHelp">让画家跟随你的表情和手势。画面只在本机处理，不取麦克风声音。</p>
+    <div class="labFlex"><button id="labCamera">开启摄像头</button><button id="labMovie">本地视频</button></div>
+    <div class="labFlex"><button id="labExtract">完整提取视频动作　·　30 Hz</button></div>
+    <div class="labHead labEngine">
+      <label for="labCompute">本机识别</label><select id="labCompute" title="停止输入后可切换设备"><option value="AUTO">自动</option><option value="GPU">GPU 加速</option><option value="CPU">CPU 兼容</option></select>
+      <span id="labRate"></span>
+    </div>
+    <input type="file" id="mediaFile" hidden accept="video/*">
+    <input type="file" id="motionFile" hidden accept=".json,application/json">
+    <div id="inputView" hidden><video id="mirror" muted playsinline preload="auto"></video><canvas id="seen"></canvas></div>
+    <div class="labTracks">
+      <div><span>眼睑</span><i><em id="blinkMeter"></em></i></div>
+      <div><span>笑意</span><i><em id="smileMeter"></em></i></div>
+      <div><span>手势</span><i><em id="handMeter"></em></i></div>
+    </div>
+    <p id="labChannels">等待输入</p>
+    <div class="labFlex small"><button id="labFace" aria-pressed="true">表情</button><button id="labHand" aria-pressed="true">手指</button><button id="labFlip" aria-pressed="false">左右换手</button></div>
+    <div class="labFlex"><button id="labAnchor" aria-pressed="false">定住身体</button><button id="labHands">双手试演</button></div>
+    <div class="labFlex"><button id="labZero">校准中性表情</button><button id="labStop">停止输入</button></div>
+    <p id="labNote" aria-live="polite">想看双手跟随，可先选「烛光剧场」或「多重视点」。</p>
+    <div class="labHead"><b id="labFrames"></b><button id="labDelete">清空</button></div>
+    <div class="labFlex"><button id="labTrack">录制动作</button><button id="labReplay">回放</button></div>
+    <div class="labFlex"><button id="labCast">带着这段表演穿门</button></div>
+    <div class="labFlex"><button id="labSave">导出动作</button><button id="labLoad">读取动作</button></div>
+    <p class="labHelp">录制仅存动作参数。关闭面板即停止输入，刷新页面会清空未导出的动作。</p>
+  </aside>
+  <div id="labSignal" hidden><button id="labCard"></button><button id="liveClear">停止</button></div>
+  <div id="stageLabel" class="filmUI">
+    <h2 id="actName"></h2><p id="verse"></p>
+  </div>
+  <div id="playbar" class="filmUI">
+    <div id="progressFilm">
+     <button id="pauseFrame" aria-label="暂停"><svg width="21" height="21" viewBox="0 0 24 24"><path id="playGlyph" d="M6 3v18l15-9z"/><path id="pauseGlyph" d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg></button>
+     <input type="range" id="seek" aria-label="动作时间轴" min="0" max="100" value="0" step="1">
+     <span id="timecode"></span>
+    </div>
+    <div id="toolbar">
+      <div class="playlist">
+       <button id="previous" aria-label="上一幕">‹</button>
+       <select id="room" aria-label="选择画境"></select>
+       <button id="next" aria-label="下一幕">›</button>
+      </div>
+      <div class="filmlens">
+       <button id="startOver" title="从头播放">↺</button>
+       <select aria-label="播放速度" id="rate"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select>
+       <button id="lensMode" title="切换景别 C">全身</button>
+       <button id="toggleDOF" title="高与极致档启用">景深</button>
+       <button id="togglePaint" title="显隐笔迹与装置 P">画迹</button>
+       <button id="capture" title="保存无界面 PNG，桌面高画质长边最高 3840 像素 G">存图</button>
+      </div>
+    </div>
+    <div class="footnote">L 连播　·　B 细节　·　K 捕捉　·　拖动环绕　·　滚动缩放　·　空格暂停　·　← → 逐帧　·　H 隐藏界面</div>
+  </div>
+</section>
+<div id="ui">
+  <div id="chapter"><div><span id="serial">Ⅰ</span> <span id="language"></span></div><h2 id="name"></h2><span id="actTitle"></span></div>
+  <span id="notice"></span>
+  <div id="tip"></div>
+  <div id="stick"><div></div></div>
+  <div id="touchbuttons"><button id="watch">观演</button><button id="tour">漫游</button><button id="help">选项</button></div>
+  <aside id="panel" hidden>
+    <div class="eyebrow"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgODAgODAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjRkNjlkIj4KPHBhdGggZD0iTTE3IDY1VjM0YTIzIDIzIDAgMCAxIDQ2IDB2MzFNMjIgNjVWMzRhMTggMTggMCAwIDEgMzYgMHYzMU0yOSA2NVYzNWExMSAxMSAwIDAgMSAyMiAwdjMwTTggNjVoNjRtLTUwIDVoMzYiLz4KPHBhdGggZmlsbD0iI2ZmZWJiYiIgZD0iTTQwIDMyYzEgOCAyIDExIDggMTItNiAxLTcgNC04IDEyLTEtOC0yLTExLTgtMTIgNi0xIDctNCA4LTEyWiIvPgo8cGF0aCBkPSJNOCA0M2g2bTUyIDBoNk00MCAydjZNNyAxOWw2IDNtNTQgMCA2LTMiLz4KPC9zdmc+Cg==" width="30"> PORTAL</div>
+    <h2>漫游指南</h2>
+    <section id="folio">
+      <div><span>第十三幅画</span><b id="folioCount"></b></div>
+      <div id="tints"></div><p id="roseNote"></p>
+      <button id="guestToggle" hidden></button>
+      <button id="viewRose" hidden>看画　⟶</button>
+    </section>
+    <div class="keys">
+      <p>移动 · 加速 · 跳跃 <b>W A S D　 Shift　 空格</b></p>
+      <p>观察方向 <b>鼠标或方向键</b></p>
+      <p>近看人物与画作 <b>按住 C 或鼠标右键</b></p>
+      <p>跟随表演 · 自动漫游 <b>E　 P</b></p>
+      <p>表演捕捉 · 放映室细节镜头 <b>K　 B</b></p>
+      <p>返回序厅 <b>R</b></p>
+      <p>隐藏界面 · 全屏 <b>H　 F</b></p>
+      <p>释放鼠标 · 打开指南 <b>Esc　 Tab</b></p>
+    </div>
+    <div class="phone">左手滑动行走，右手拖动观察。点击漫游可随时接管镜头。</div>
+    <div class="row">画面精度 <div id="quality"><button>低</button><button>中</button><button>高</button><button>极致</button></div></div>
+    <div class="row">空间环境音 <button id="sound"></button></div>
+    <div class="row"><button id="home">返回序厅</button><button id="full">切换全屏</button><button id="auto">自动漫游</button></div>
+    <div class="views"><button id="screening">十二幕放映室　<span>T</span></button>
+       <button id="saveView" title="只保存画面，不包含界面">存图　<span>G</span></button></div>
+    <button id="resume">继续探索　⟶</button>
+    <details id="credits">
+      <summary>动作与作品署名</summary>
+      <p>真人动作经剪辑、镜像、平滑、采样与骨架重定向。</p>
+      <p>面部来自 Lyke Esselink、M. Oomen 与 Floris Roelofsen 的 <a href="https://doi.org/10.21942/uva.21746216.v1" target="_blank" rel="noreferrer">Biased polar questions in Sign Language of the Netherlands – 3D data set</a>（2022）。手指来自 <a href="https://huggingface.co/datasets/BrainCoTech/BrainCo-CoMaR-RevoHuman" target="_blank" rel="noreferrer">BrainCo CoMaR RevoHuman</a>（BrainCo）。两组按 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a> 提供，经选段、校准、调速和重定向。各数据源独立录制。</p>
+      <p>自采追踪使用 Google MediaPipe Tasks Vision，Apache 2.0。</p>
+      <p><a href="https://accad.osu.edu/research/motion-lab/mocap-system-and-data" target="_blank" rel="noreferrer">Open Motion Project · Female 1</a><br>ACCAD / The Ohio State University · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noreferrer">CC BY 3.0</a></p>
+      <p><a href="https://mocap.cs.cmu.edu/" target="_blank" rel="noreferrer">CMU Graphics Lab Motion Capture Database</a><br>NSF EIA-0196217 · BVH conversion by Bruce Hahne / cgspeed. 动作数据不可单独转售。</p>
+      <p>Vitruvian · Sean Buckley &amp; Olaf Delgado-Friedrichs · CC0<br>Three.js · meshoptimizer · MIT</p>
+    </details>
+  </aside>
+</div>
+</body>
+</html>
