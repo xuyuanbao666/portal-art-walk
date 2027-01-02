@@ -51,3 +51,9 @@ The dev server uses port 5226. After stopping it, run `npm run build` and `npm r
 `npm run unpack` reconstructs the data in `unpacked/` using the [resource catalog](src/catalog.json). `npm run offline` creates the standalone interactive HTML. The film is distributed separately.
 
 [Art and software credits](CREDITS.md) · [Motion credits](motion/CREDITS.md)
+
+## License
+
+The original scene logic, interaction code, shaders and build tools are available under the [MIT License](LICENSE). Separately credited components retain their own terms.
+
+The software grant excludes paintings, models, textures, motion recordings, films and other media. Refer to the [asset credits](CREDITS.md), [motion terms](motion/CREDITS.md) and [upstream character tool notices](atelier/source/NOTICE.md). Public-domain works keep their existing status.

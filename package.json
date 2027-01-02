@@ -2,6 +2,7 @@
   "name": "portal-art-walk",
   "private": true,
   "version": "5.0.0",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5226 --strictPort",
