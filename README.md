@@ -1,12 +1,26 @@
-# 万象之门 · 留光
+<h1 align="center">万象之门 · 留光</h1>
 
-**[手机直接玩](https://xuyuanbao666.github.io/portal-art-walk/)　·　[完整 3D](https://xuyuanbao666.github.io/portal-art-walk/full.html)　·　[观看一分钟影片](https://xuyuanbao666.github.io/portal-art-walk/watch/)**
+<p align="center">走进十二幅画，收集十二种颜色。最后一朵花，记得你穿过画门的顺序。</p>
 
-![从晨光大厅穿向星夜](public/watch/cover.jpg)
+<p align="center">
+  <a href="https://xuyuanbao666.github.io/portal-art-walk/">手机漫游</a> &nbsp;·&nbsp; <a href="https://xuyuanbao666.github.io/portal-art-walk/full.html">完整 3D</a> &nbsp;·&nbsp; <a href="https://xuyuanbao666.github.io/portal-art-walk/watch/">一分钟影片</a> &nbsp;·&nbsp; <a href="CREDITS.md">素材署名</a> &nbsp;·&nbsp; <a href="README.en.md">English</a>
+</p>
+
+<p align="center">
+  <a href="https://xuyuanbao666.github.io/portal-art-walk/"><img src="public/watch/cover.jpg" width="100%" alt="从晨光大厅穿向星夜，点击进入万象之门。"></a>
+</p>
+
+## 选一个入口
+
+| 入口 | 适合的体验 |
+| --- | --- |
+| [手机漫游](https://xuyuanbao666.github.io/portal-art-walk/) | 轻触画门前进，或用自动漫游快速走完十二个画境 |
+| [完整 3D](https://xuyuanbao666.github.io/portal-art-walk/full.html) | 自由探索、看近景材质，使用放映室与表演捕捉 |
+| [一分钟影片](https://xuyuanbao666.github.io/portal-art-walk/watch/) | 直接看片，设备性能或网络受限时也可以先看这一版 |
 
 在这座美术馆里，每一扇门都通向另一个画境。从穹顶下的画架出发，经过星夜、睡莲池畔、水墨山河、网点都市和霓虹雨夜，收集十二种颜色。回到序厅，看看画家山茶留下的第十三幅画。走过画境的顺序会改变这朵花的颜色。
 
-### 同一座画馆，两条路线
+## 同一座画馆，两条路线
 
 | 顺着展厅走 | 在画册中跳转 |
 | :---: | :---: |
@@ -15,7 +29,7 @@
 
 两朵花都由游戏的 [绘制函数](walk/flower.js) 生成，序厅记为 01。看花瓣外圈的小圆点，它们按首次到访顺序记录每个画境的颜色。回访旧房间不会重复计入。想试第二条路线，可以从序厅先跳到「霓虹雨夜」，再去「多重视点」。
 
-### 先走一圈
+## 先走一圈
 
 微信里点分享链接，轻触门前进，左侧滑动行走，右侧拖动环顾。也可以点「自动漫游」，约 75 秒走完十二幅画。左上角可查看画册、选择画境和切换高清贴图。
 
@@ -35,13 +49,13 @@
 | 表演捕捉、切换已录表演 | K、J |
 | 画质、全屏、隐藏界面、存图 | 1 至 4、F、H、G |
 
-### 把自己的表情带进画里
+## 把自己的表情带进画里
 
 按 K 后，可选择视频或明确开启摄像头。使用「双手试演」观察手指与表情，完成录制后选「带着这段表演穿门」。需要保存的动作可以导出为本地 JSON。打开页面不会自动申请摄像头权限，不请求麦克风。识别在浏览器本机完成，程序不会上传输入画面或动作文件。动作文件可能包含个人表演特征，请自行妥善保管。
 
 角色内置的身体、手套和面部记录来自独立采集，经过标定、剪辑、重定时和角色重定向。主要布料采用每秒 60 步的预计算接触解算，近景发丝采用导向链驱动。详见[素材来源与许可](CREDITS.md)和[身体动作署名](motion/CREDITS.md)。
 
-### 运行和构建
+## 运行和构建
 
 仓库包含网页版源码、运行资源、素材署名和浏览器测试。使用 Node.js 24。
 
